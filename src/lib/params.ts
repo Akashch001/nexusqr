@@ -84,6 +84,37 @@ export function parseParamsSchema(rawParamsSchema: any) {
       parsedParamsSchema[key] = parsedField;
     }
   }
+
+  // Inject standard logo parameters if missing to ensure all presets have them
+  if (!parsedParamsSchema["Logo"]) {
+    parsedParamsSchema["Logo"] = {
+      type: "file",
+      accept: ".jpeg, .jpg, .png, .svg, .webp",
+      default: null
+    } as any;
+  }
+  if (!parsedParamsSchema["Logo size"]) {
+    parsedParamsSchema["Logo size"] = {
+      type: "number",
+      min: 0,
+      max: 1,
+      step: 0.01,
+      default: 0.25
+    } as any;
+  }
+  if (!parsedParamsSchema["Show data behind logo"]) {
+    parsedParamsSchema["Show data behind logo"] = {
+      type: "boolean",
+      default: false
+    } as any;
+  }
+  if (!parsedParamsSchema["Logo background"]) {
+    parsedParamsSchema["Logo background"] = {
+      type: "boolean",
+      default: true
+    } as any;
+  }
+
   return parsedParamsSchema;
 }
 

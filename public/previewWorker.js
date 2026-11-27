@@ -1,40 +1,28 @@
-let prevToken = { canceled: true };
+let previousRequest = { cancelled: true };
 
-onmessage = async ({ data: { type, url, qr, params, timeoutId } }) => {
-  prevToken.canceled = true;
-  const token = { canceled: false };
-  prevToken = token;
+onmessage = async ({ data: { type, url, qr, params, requestId } }) => {
+  previousRequest.cancelled = true;
+  const request = { cancelled: false };
+  previousRequest = request;
 
   try {
-    switch (type) {
-      case "svg": {
-        const { renderSVG } = await import(url);
-        const svg = await renderSVG(qr, params);
-        if (token.canceled) {
-          return postMessage({ type: "canceled", timeoutId });
-        }
+    if (type === "svg") {
+      const { renderSVG } = await import(url);
+      const svg = await renderSVG(qr, params);
+      if (!request.cancelled) postMessage({ type, svg, requestId });
+      return;
+    }
 
-        postMessage({ type, svg, timeoutId });
-        break;
-      }
-      case "canvas": {
-        const { renderCanvas } = await import(url);
-        const canvas = new OffscreenCanvas(0, 0);
-        await renderCanvas(qr, params, canvas);
-        if (token.canceled) {
-          return postMessage({ type: "canceled", timeoutId });
-        }
-
+    if (type === "canvas") {
+      const { renderCanvas } = await import(url);
+      const canvas = new OffscreenCanvas(0, 0);
+      await renderCanvas(qr, params, canvas);
+      if (!request.cancelled) {
         const bitmap = canvas.transferToImageBitmap();
-        postMessage({ type, bitmap, timeoutId }, [bitmap]);
-        break;
+        postMessage({ type, bitmap, requestId }, [bitmap]);
       }
     }
   } catch (error) {
-    postMessage({
-      type: "error",
-      error,
-      timeoutId,
-    });
+    if (!request.cancelled) postMessage({ type: "error", error: String(error), requestId });
   }
 };

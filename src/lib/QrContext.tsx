@@ -47,10 +47,10 @@ export const QrContext = createContext<{
 
 export function QrContextProvider(props: { children: JSX.Element }) {
   const [inputQr, setInputQr] = createStore<InputQr>({
-    text: "https://qrframe.kylezhe.ng",
+    text: "https://qr.nexusworld.in",
     minVersion: 1,
     exactVersion: false,
-    minEcl: 0,
+    minEcl: 1, // Default to M (15%) for better scanning reliability
     exactEcl: false,
     encoder: "Byte",
     mask: 2,

@@ -1,15 +1,19 @@
-# qrframe
+# NexusQR
 
-code-based qr code generator
+A free, open-source QR code design tool by [Nexus World](https://www.nexusworld.in).
+
+Production: [https://qr.nexusworld.in](https://qr.nexusworld.in)
 
 Blatantly inspired by [QRBTF](https://qrbtf.com) and [Anthony Fu's QR Toolkit](https://qrcode.antfu.me).
 
-[Here's a post I wrote about crafting QR codes](https://kylezhe.ng/writes/crafting-qr-codes) that goes into deeper detail about how they work and ways to make them pretty.
+[Here's a post about crafting QR codes](https://kylezhe.ng/writes/crafting-qr-codes) that goes into deeper detail about how they work and ways to make them pretty.
 
 ## Examples
 
 > [!CAUTION]
 > These example QR codes may not be reliably scannable! Results may vary drastically based on device and scanner!
+>
+> **Always test your generated QR codes in real conditions before deploying.**
 
 This project is a tool to create designs! These are only examples!
 
@@ -101,7 +105,6 @@ This project is a tool to create designs! These are only examples!
         <img src="./examples/boring3.png"/>
       </td>
     </tr>
-
   </tbody>
 </table>
 
@@ -112,7 +115,7 @@ This project is a tool to create designs! These are only examples!
 ### Customize data
 
 - encoder, version, error tolerance, mask pattern
-- powered by [`furious-qr`](https://github.com/zhengkyl/furious-qr), my small and hackable qr code generator
+- powered by [`furious-qr`](https://github.com/zhengkyl/furious-qr), a small and hackable QR code generator
 
 ### Customize appearance
 
@@ -221,6 +224,31 @@ pnpm run build
 
 The static files are available in `.output/public`
 
-Serving under a nonroot path is broken until https://github.com/solidjs/solid-start/pull/2152 is merged and released.
+This application is configured to run from the root path `/` (suitable for subdomain deployment like `qr.nexusworld.in`).
 
-Once fixed update `@solidjs/vite-plugin-nitro-2` and modify `base` in `vite.config.ts`.
+## License
+
+MIT License — Copyright (c) 2024 Kyle Zheng (original qrframe)
+Copyright (c) 2025 Nexus World (NexusQR modifications)
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+---
+
+**Attribution:** This project is based on [qrframe](https://github.com/zhengkyl/qrframe) by Kyle Zheng, licensed under MIT.

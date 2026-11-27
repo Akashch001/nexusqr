@@ -14,6 +14,7 @@ import Mondrian from "../../presets/Mondrian?raw";
 import Neon from "../../presets/Neon?raw";
 import Quantum from "../../presets/Quantum?raw";
 import Tile from "../../presets/Tile?raw";
+import Tutorial from "../../presets/Tutorial?raw";
 
 export const PRESET_CODE = {
   Basic,
@@ -32,4 +33,5 @@ export const PRESET_CODE = {
   Blocks,
   Bubbles,
   Alien,
+  Tutorial,
 };

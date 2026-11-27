@@ -3,13 +3,16 @@ import Copy from "lucide-solid/icons/copy";
 import Download from "lucide-solid/icons/download";
 import Share2 from "lucide-solid/icons/share-2";
 import X from "lucide-solid/icons/x";
-import { createSignal, Match, onCleanup, Show, Switch, type JSX } from "solid-js";
+import AlertCircle from "lucide-solid/icons/alert-circle";
+import AlertTriangle from "lucide-solid/icons/alert-triangle";
+import { createSignal, Match, onCleanup, Show, Switch, type JSX, onMount } from "solid-js";
 import { useQrContext } from "~/lib/QrContext";
 import { useRenderContext } from "~/lib/RenderContext";
 import { ECL_LABELS } from "~/lib/options";
 import { FlatButton } from "../Button";
 import { toastError, toastSuccess } from "../ErrorToasts";
 import { SplitButton } from "../SplitButton";
+import { validateQRCode, getValidationSummary, type QRValidationResult } from "~/lib/qr-validation";
 
 type Props = {
   classList: JSX.CustomAttributes<HTMLDivElement>["classList"];
@@ -80,9 +83,53 @@ type MetadataProps = {
 
 function Metadata(props: MetadataProps) {
   const { output } = useQrContext();
+  const { params } = useRenderContext();
+  const [validation, setValidation] = createSignal<QRValidationResult | null>(null);
+
+  onMount(async () => {
+    if (!output().err && output().qr) {
+      // Dynamic import to ensure client-side bundling
+      const { validateQRCode } = await import("~/lib/qr-validation");
+      const result = await validateQRCode(output().qr, params);
+      setValidation(result);
+    }
+  });
+
+  const renderValidation = () => {
+    if (!validation()) return null;
+    const v = validation()!;
+    const isValid = v.isValid;
+    const colorClass = isValid ? 'text-green-500' : 'text-red-500';
+    const icon = isValid ? <Check size={14} class={colorClass} /> : <AlertCircle size={14} class={colorClass} />;
+    const warningIcon = v.warnings.length > 0 ? <AlertTriangle size={14} class="text-amber-500" /> : null;
+
+    return (
+      <div class="mt-3 p-3 rounded-md border text-xs">
+        <div class="flex items-center gap-2 mb-1">
+          {icon}
+          <span class="font-semibold {colorClass}">{getValidationSummary(v)}</span>
+          {warningIcon}
+        </div>
+        <Show when={v.warnings.length > 0}>
+          <ul class="ml-4 list-disc space-y-0.5 text-fore-subtle">
+            <For each={v.warnings}>
+              {(w) => <li>{w}</li>}
+            </For>
+          </ul>
+        </Show>
+        <div class="mt-2 grid grid-cols-2 gap-1 text-[11px] text-fore-subtle">
+          <div>Version: {v.metadata.version} ({v.metadata.moduleCount}×{v.metadata.moduleCount})</div>
+          <div>ECL: {v.metadata.ecl}</div>
+          <div>Quiet zone: {v.metadata.estimatedQuietZone} modules</div>
+          <div>Contrast: {v.metadata.contrastRatio.toFixed(2)}:1</div>
+        </div>
+      </div>
+    );
+  };
+
   return (
     <div class={props.class}>
-      <div class="text-sm pb-2 text-center">Alway try scanning your code, ideally in real conditions!</div>
+      <div class="text-sm pb-2 text-center">Always try scanning your code, ideally in real conditions!</div>
       <Show when={!output().err}>
         <div class="font-bold text-sm pb-2">QR Metadata</div>
         <div class="grid grid-cols-2 gap-2 text-sm">
@@ -98,6 +145,7 @@ function Metadata(props: MetadataProps) {
             <div class="font-bold text-base whitespace-pre">({ECL_LABELS[output().qr!.ecl]})</div>
           </div>
         </div>
+        {renderValidation()}
       </Show>
     </div>
   );

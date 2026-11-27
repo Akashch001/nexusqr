@@ -1,11 +1,12 @@
 {
-  "name": "qrframe",
+  "name": "nexusqr",
   "type": "module",
   "scripts": {
     "dev": "vite dev",
     "build": "vite build",
     "start": "vite start",
-    "fmt": "oxfmt"
+    "fmt": "oxfmt",
+    "preview": "npx serve .output/public"
   },
   "dependencies": {
     "@codemirror/commands": "^6.10.4",

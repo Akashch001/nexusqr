@@ -30,7 +30,7 @@ export const paramsSchema = {
     type: "number",
     min: 1,
     max: 4,
-    default: 2,
+    default: 4,
   },
   "Finder thickness": {
     type: "number",
@@ -43,7 +43,7 @@ export const paramsSchema = {
     min: 0,
     max: 4,
     step: 0.1,
-    default: 2,
+    default: 4,
   },
   Seed: {
     type: "number",

@@ -6,6 +6,10 @@ dist
 .netlify
 .vinxi
 .nitro
+.playwright-mcp
+test-output
+debug-artifacts
+CUsersAkashDesktopQR-CODEdebug-artifacts
 
 # Environment
 .env

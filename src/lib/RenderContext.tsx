@@ -115,7 +115,7 @@ export function RenderContextProvider(props: { children: JSX.Element }) {
       url: r.url,
       qr: output().qr,
       params: paramsCopy,
-      timeoutId,
+      requestId: timeoutId,
     });
 
     return () => {
@@ -128,8 +128,8 @@ export function RenderContextProvider(props: { children: JSX.Element }) {
     worker = new Worker(`${import.meta.env.BASE_URL}previewWorker.js`, { type: "module" });
 
     worker.onmessage = (e) => {
-      clearTimeout(e.data.timeoutId);
-      timeoutIdSet.delete(e.data.timeoutId);
+      clearTimeout(e.data.requestId);
+      timeoutIdSet.delete(e.data.requestId);
 
       switch (e.data.type) {
         case "svg":

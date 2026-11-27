@@ -5,7 +5,7 @@ export const paramsSchema = {
     type: "number",
     min: 0,
     max: 10,
-    default: 2,
+    default: 4,
   },
   Foreground: {
     type: "color",
